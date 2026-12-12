@@ -7,6 +7,12 @@ import {
   RegistrationCategory,
   RegistrationRecord,
 } from '../types/models';
+import heroImg from '../assets/images/hero_highway_interchange_1797070645420.jpg';
+import proprietorImg from '../assets/images/proprietor_portrait_1797070644538.jpg';
+import roadImg from '../assets/images/service_road_construction_1797070645056.jpg';
+import canalImg from '../assets/images/service_canal_irrigation_1797070710910.jpg';
+import rccImg from '../assets/images/service_rcc_buildings_1797070645809.jpg';
+import interlockingImg from '../assets/images/project_interlocking_pavement_1797070733302.jpg';
 
 export const FIRM_INFO = {
   name: 'Siddhu Enterprises',
@@ -29,13 +35,13 @@ export const FIRM_INFO = {
 };
 
 export const IMAGE_ASSETS = {
-  hero: '/src/assets/images/hero_highway_interchange_1797070645420.jpg',
-  proprietor: '/src/assets/images/proprietor_portrait_1797070644538.jpg',
-  [ImageKey.ROAD]: '/src/assets/images/service_road_construction_1797070645056.jpg',
-  [ImageKey.CANAL]: '/src/assets/images/service_canal_irrigation_1797070710910.jpg',
-  [ImageKey.RCC]: '/src/assets/images/service_rcc_buildings_1797070645809.jpg',
-  [ImageKey.INTERLOCKING]: '/src/assets/images/project_interlocking_pavement_1797070733302.jpg',
-  [ImageKey.HIGHWAY]: '/src/assets/images/hero_highway_interchange_1797070645420.jpg',
+  hero: heroImg,
+  proprietor: proprietorImg,
+  [ImageKey.ROAD]: roadImg,
+  [ImageKey.CANAL]: canalImg,
+  [ImageKey.RCC]: rccImg,
+  [ImageKey.INTERLOCKING]: interlockingImg,
+  [ImageKey.HIGHWAY]: heroImg,
 } as const;
 
 export function getProjectImage(key: ImageKey): string {
