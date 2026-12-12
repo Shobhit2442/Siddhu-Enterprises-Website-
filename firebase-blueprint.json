@@ -1,0 +1,324 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Civil, road, or irrigation contract work executed by Siddhu Enterprises for government or public-sector clients.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "description": "Project title"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Client government department or public agency"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Road & CC Works", "Canal & Irrigation", "RCC & Buildings", "Special Repair"],
+          "description": "Primary civil engineering category"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "District or site location"
+        },
+        "valueDisplay": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Formatted contract value or fiscal range label"
+        },
+        "valueLakhs": {
+          "type": "number",
+          "description": "Numeric contract value in Rs. Lakh"
+        },
+        "financialYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Financial year or period of execution"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Completed", "Ongoing", "Certified"],
+          "description": "Execution and certification status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600,
+          "description": "Scope of work and departmental specification summary"
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["road", "canal", "rcc", "interlocking", "highway"],
+          "description": "Mapped local imagery asset key"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Display sequence index"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "title",
+        "department",
+        "category",
+        "location",
+        "valueDisplay",
+        "valueLakhs",
+        "financialYear",
+        "status",
+        "description",
+        "imageKey",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinancialRecord": {
+      "title": "FinancialRecord",
+      "description": "CA-certified annual civil-contract turnover record in Rs. Lakh.",
+      "type": "object",
+      "properties": {
+        "year": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}$",
+          "description": "Financial year label (e.g., 2019-20)"
+        },
+        "turnoverLakhs": {
+          "type": "number",
+          "description": "Annual civil-contract turnover in Rs. Lakh"
+        },
+        "certifiedBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Certifying authority"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Chronological ordering integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "year",
+        "turnoverLakhs",
+        "certifiedBy",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Departmental contractor enlistment or statutory compliance registration.",
+      "type": "object",
+      "properties": {
+        "authority": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Issuing authority or department"
+        },
+        "statusLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Enlistment class or status"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Departmental", "Statutory"],
+          "description": "Classification of registration"
+        },
+        "registrationNo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Optional registration or license reference number"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "authority",
+        "statusLabel",
+        "category",
+        "registrationNo",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Tender inquiry, departmental work request, or client contact message submitted to Siddhu Enterprises.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Contact person full name"
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140,
+          "description": "Department, agency, or company name"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]{7,20}$",
+          "description": "Contact phone number"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional contact email address"
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": ["Road Construction & CC Works", "Canal Lining & Irrigation", "RCC, Earthwork & Buildings", "Special Repair / Tender Inquiry", "General Inquiry"],
+          "description": "Work category of inquiry"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Project site or district"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500,
+          "description": "Project details or message"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "In Review", "Quoted", "Closed"],
+          "description": "Internal inquiry processing status"
+        },
+        "adminNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Private notes added by Siddhu Enterprises admin"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "organization",
+        "phone",
+        "email",
+        "serviceType",
+        "location",
+        "message",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry entry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Verified administrator email"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Administrator display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["email", "name", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Publicly readable portfolio of executed civil, road, and irrigation projects; managed exclusively by verified admins."
+    },
+    "/financials/{financialId}": {
+      "schema": { "$ref": "#/entities/FinancialRecord" },
+      "description": "Publicly readable CA-certified annual turnover series; managed exclusively by verified admins."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Publicly readable government enlistment and statutory registration records; managed exclusively by verified admins."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "PII-isolated client/tender inquiry submissions. Public create with strict schema & initial state; read/update/delete restricted strictly to verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin user registry; strictly admin-only read and write."
+    }
+  }
+}
